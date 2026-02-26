@@ -13,13 +13,13 @@ export function CTA() {
     ];
 
     return (
-        <section id="cta" className="py-32 px-5 md:px-10 max-w-[1400px] mx-auto relative">
+        <section id="cta" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto relative">
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 60, damping: 18 }}
-                className="relative overflow-hidden rounded-[3rem] p-12 md:p-20 text-center"
+                className="relative overflow-hidden rounded-2xl sm:rounded-[3rem] p-8 sm:p-12 lg:p-20 text-center"
             >
                 {/* Animated background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#8942ff]/30 via-[#050010] to-[#00ffff]/20"></div>
@@ -27,22 +27,22 @@ export function CTA() {
                 <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#00ffff]/20 rounded-full blur-[120px] pointer-events-none"></div>
                 <div className="absolute inset-0 border border-white/10 rounded-[3rem]"></div>
 
-                <div className="relative z-10 space-y-8">
+                <div className="relative z-10 space-y-4 sm:space-y-8">
                     <motion.div
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", delay: 0.2 }}
-                        className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00ffff] to-[#8942ff] flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(0,255,255,0.4)]"
+                        className="w-12 sm:w-16 h-12 sm:h-16 rounded-lg sm:rounded-2xl bg-gradient-to-br from-[#00ffff] to-[#8942ff] flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(0,255,255,0.4)]"
                     >
-                        <Rocket className="w-8 h-8 text-white" />
+                        <Rocket className="w-6 sm:w-8 h-6 sm:h-8 text-white" />
                     </motion.div>
 
-                    <h2 className="font-outfit text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1]">
+                    <h2 className="font-outfit text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1]">
                         Ready to <span className="text-gradient">Dominate</span>?
                     </h2>
 
-                    <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto font-medium">
+                    <p className="text-white/60 text-sm sm:text-base md:text-lg lg:text-xl max-w-2xl mx-auto font-medium">
                         Get a free 24-hour AI automation audit. We will analyze your brand, content strategy, and competitors — then deliver a custom playbook.
                     </p>
 

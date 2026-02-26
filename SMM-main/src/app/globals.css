@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #050010;
+    --foreground: #ffffff;
+    --accent-violet: #8942ff;
+    --accent-blue: #00ffff;
+    --accent-pink: #ff0055;
+    --accent-orange: #ff3300;
+    --accent-green: #00ff88;
+    --accent-yellow: #ffe600;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet), var(--accent-pink), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glowing Background Orbs — Big bright ones */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-violet);
+  top: -150px;
+  left: -150px;
+  opacity: 0.5;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-blue);
+  top: 25%;
+  right: -150px;
+  opacity: 0.35;
+}
+
+.orb-3 {
+  width: 700px;
+  height: 700px;
+  background: var(--accent-pink);
+  bottom: -250px;
+  left: 5%;
+  opacity: 0.4;
+}
+
+.orb-4 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-orange);
+  top: 60%;
+  right: 10%;
+  opacity: 0.25;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+}
+
+/* Section Divider */
+.section-divider {
+  width: 100%;
+  max-width: 900px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* Stat Badge */
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

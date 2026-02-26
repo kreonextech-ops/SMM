@@ -25,11 +25,11 @@ export function TrendAnalysisSection() {
             title={<>We See Trends <span className="text-gradient">72 Hours</span> Before They Peak</>}
             subtitle="Our AI continuously scans 2M+ posts across every platform, identifying viral patterns before your competitors even notice them."
         >
-            <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-16">
                 {/* Radar Visual */}
                 <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="flex-1 flex justify-center relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-[#8942ff]/15 to-[#ff0055]/10 blur-[100px] rounded-full pointer-events-none" />
-                    <div className="relative w-[380px] h-[380px]">
+                    <div className="relative w-[280px] h-[280px] sm:w-[380px] sm:h-[380px]">
                         {[1, 2, 3].map(ring => (
                             <motion.div key={ring} initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: ring * 0.2, duration: 0.6 }} className="absolute rounded-full border border-white/5" style={{ inset: `${ring * 15}%` }} />
                         ))}
@@ -59,7 +59,7 @@ export function TrendAnalysisSection() {
                 {/* Trend Cards */}
                 <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="flex-1 space-y-4">
                     {trends.map((t, i) => (
-                        <motion.div key={i} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.12 }} whileHover={{ x: 8, scale: 1.02 }} className="glass-panel rounded-2xl p-5 flex items-center gap-4 cursor-default">
+                        <motion.div key={i} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.12 }} whileHover={{ x: 8, scale: 1.02 }} className="glass-panel rounded-2xl p-3 sm:p-5 flex items-center gap-3 sm:gap-4 cursor-default">
                             <span className="text-2xl">{t.icon}</span>
                             <div className="flex-1">
                                 <p className="font-semibold text-sm text-white/90">{t.name}</p>
@@ -95,7 +95,7 @@ export function VideoOutreachSection() {
             title={<>1,000 Personalized Videos in <span className="text-gradient">12 Minutes</span></>}
             subtitle="Each prospect gets a unique AI-generated video with their name, context, and a hyper-relevant pitch — at scale."
         >
-            <div className="flex flex-col lg:flex-row-reverse items-center gap-16">
+            <div className="flex flex-col lg:flex-row-reverse items-center gap-8 sm:gap-16">
                 {/* Pipeline */}
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="flex-1 relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-[#ff0055]/15 to-[#ff3300]/10 blur-[80px] rounded-full pointer-events-none" />
@@ -126,21 +126,21 @@ export function VideoOutreachSection() {
 
                 {/* Stats */}
                 <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="flex-1 space-y-8">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4">
                         {[
                             { value: "85%", label: "Cold Response Rate", icon: Send, color: "#ff0055" },
                             { value: "12min", label: "1,000 Videos", icon: Video, color: "#ff3300" },
                             { value: "100%", label: "Voice Cloned", icon: Volume2, color: "#8942ff" },
                             { value: "4.8x", label: "More Meetings", icon: TrendingUp, color: "#00ff88" },
                         ].map((kpi, i) => (
-                            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.1 }} whileHover={{ scale: 1.05, y: -4 }} className="glass-panel rounded-2xl p-5 border border-white/5 cursor-default">
+                            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.1 }} whileHover={{ scale: 1.05, y: -4 }} className="glass-panel rounded-2xl p-3 sm:p-5 border border-white/5 cursor-default">
                                 <kpi.icon className="w-5 h-5 mb-3" style={{ color: kpi.color }} />
                                 <p className="font-outfit font-black text-2xl" style={{ color: kpi.color }}>{kpi.value}</p>
                                 <p className="text-xs text-white/50 font-medium mt-1">{kpi.label}</p>
                             </motion.div>
                         ))}
                     </div>
-                    <div className="glass-panel rounded-2xl p-6 space-y-3">
+                    <div className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
                         <h4 className="font-outfit font-bold text-sm uppercase tracking-wider text-[#ff0055]">How It Works</h4>
                         {["Record a single 2-min video template", "Upload your prospect list (names, context, interests)", "AI clones your voice with lip-sync for each person", "1,000 unique videos delivered to your inbox"].map((step, i) => (
                             <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.8 + i * 0.1 }} className="flex items-center gap-3">
@@ -170,7 +170,7 @@ export function SentimentSection() {
             title={<>Your Brand&apos;s <span className="text-gradient">Reputation</span>, Protected 24/7</>}
             subtitle="AI monitors every mention, comment, and reply across all platforms. Negative sentiment? Auto-responded in under 4 seconds."
         >
-            <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-16">
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="flex-1 relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-[#ff3300]/15 to-[#ffe600]/10 blur-[80px] rounded-full pointer-events-none" />
                     <motion.div whileHover={{ scale: 1.01 }} className="glass-panel rounded-[2rem] p-6 relative overflow-hidden">
@@ -209,21 +209,21 @@ export function SentimentSection() {
                 </motion.div>
 
                 <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="flex-1 space-y-8">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4">
                         {[
                             { value: "< 4s", label: "Response Time", icon: Zap, color: "#ff3300" },
                             { value: "99.7%", label: "Crisis Prevention", icon: Shield, color: "#00ff88" },
                             { value: "3", label: "Platforms Monitored", icon: Eye, color: "#8942ff" },
                             { value: "0", label: "Missed Complaints", icon: CheckCircle2, color: "#ffe600" },
                         ].map((kpi, i) => (
-                            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.1 }} whileHover={{ scale: 1.05, y: -4 }} className="glass-panel rounded-2xl p-5 border border-white/5 cursor-default">
+                            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + i * 0.1 }} whileHover={{ scale: 1.05, y: -4 }} className="glass-panel rounded-2xl p-3 sm:p-5 border border-white/5 cursor-default">
                                 <kpi.icon className="w-5 h-5 mb-3" style={{ color: kpi.color }} />
                                 <p className="font-outfit font-black text-2xl" style={{ color: kpi.color }}>{kpi.value}</p>
                                 <p className="text-xs text-white/50 font-medium mt-1">{kpi.label}</p>
                             </motion.div>
                         ))}
                     </div>
-                    <div className="glass-panel rounded-2xl p-6 space-y-3">
+                    <div className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
                         <h4 className="font-outfit font-bold text-sm uppercase tracking-wider text-[#ff3300]">How It Works</h4>
                         {["AI scans every comment, reply, and mention in real-time", "Sentiment classified: positive, neutral, or negative", "Negative spikes trigger instant AI-powered brand-voice replies", "Crisis report sent to your inbox with full resolution timeline"].map((step, i) => (
                             <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.8 + i * 0.1 }} className="flex items-center gap-3">

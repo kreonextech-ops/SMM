@@ -41,24 +41,24 @@ export default function RootLayout({
         <div className="glow-orb orb-3 fixed pointer-events-none"></div>
         <div className="glow-orb orb-4 fixed pointer-events-none"></div>
 
-        <nav className="fixed w-full z-50 flex items-center justify-between px-8 py-5 bg-[#050010]/80 backdrop-blur-xl border-b border-white/10">
-          <div className="font-outfit font-black text-2xl tracking-widest text-gradient">KREONEX.</div>
+        <nav className="fixed w-full z-50 flex items-center justify-between px-4 sm:px-8 py-3 sm:py-5 bg-[#050010]/80 backdrop-blur-xl border-b border-white/10">
+          <div className="font-outfit font-black text-xl sm:text-2xl tracking-widest text-gradient">KREONEX.</div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-sm font-semibold hover:text-[#00ffff] transition-colors">Solutions</a>
             <a href="#transformations" className="text-sm font-semibold hover:text-[#00ffff] transition-colors">Creative Lab</a>
-            <a href="#cta" className="px-6 py-2 rounded-full font-semibold text-black bg-gradient-to-r from-[#00ffff] to-[#8942ff] hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,255,255,0.4)] transition-all">
+            <a href="#cta" className="px-4 sm:px-6 py-2 rounded-full font-semibold text-sm text-black bg-gradient-to-r from-[#00ffff] to-[#8942ff] hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,255,255,0.4)] transition-all">
               Get Audit
             </a>
           </div>
         </nav>
 
-        <main className="pt-24">{children}</main>
+        <main className="pt-16 sm:pt-24 overflow-x-hidden">{children}</main>
 
         <footer className="border-t border-white/10 relative overflow-hidden">
           {/* Decorative glow */}
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#8942ff]/15 blur-[120px] rounded-full pointer-events-none"></div>
 
-          <div className="max-w-[1400px] mx-auto px-8 py-16 relative z-10">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-16 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
               {/* Brand Column */}
               <div className="space-y-4">

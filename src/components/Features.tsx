@@ -1,6 +1,7 @@
 /* eslint-disable */
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
     Bot, Eye, Mic, Zap, Languages, Users, PenTool,
@@ -9,11 +10,37 @@ import {
     Send, Play, Volume2, Heart, Share2, Bookmark, RefreshCw
 } from "lucide-react";
 import { CreativeSection } from "./FeatureShared";
-import { TrendAnalysisSection, VideoOutreachSection, SentimentSection } from "./FeatureSections24";
-import { LocalizationSection, UGCSection, GhostwritingSection } from "./FeatureSections57";
 
-/* ═══════════════════════════════════════════════════
-   SHARED: Section Wrapper with scroll-reveal
+/* ── Phase 1: Lazy-load each heavy feature section ──
+   Each section is code-split into its own chunk.
+   Only the DMFunnelSection (inline) loads immediately.
+   The rest load on demand as users scroll. */
+
+const TrendAnalysisSection = dynamic(() =>
+    import("./FeatureSections24").then((m) => ({ default: m.TrendAnalysisSection })),
+    { ssr: false }
+);
+const VideoOutreachSection = dynamic(() =>
+    import("./FeatureSections24").then((m) => ({ default: m.VideoOutreachSection })),
+    { ssr: false }
+);
+const SentimentSection = dynamic(() =>
+    import("./FeatureSections24").then((m) => ({ default: m.SentimentSection })),
+    { ssr: false }
+);
+const LocalizationSection = dynamic(() =>
+    import("./FeatureSections57").then((m) => ({ default: m.LocalizationSection })),
+    { ssr: false }
+);
+const UGCSection = dynamic(() =>
+    import("./FeatureSections57").then((m) => ({ default: m.UGCSection })),
+    { ssr: false }
+);
+const GhostwritingSection = dynamic(() =>
+    import("./FeatureSections57").then((m) => ({ default: m.GhostwritingSection })),
+    { ssr: false }
+);
+
 /* ═══════════════════════════════════════════════════
    SECTION 1: Agentic DM Funnels — Phone Mockup
    ═══════════════════════════════════════════════════ */
@@ -32,7 +59,7 @@ function DMFunnelSection() {
             title={<>Turn Every <span className="text-gradient">Comment</span> Into a Customer</>}
             subtitle="Our AI agent monitors your posts 24/7, engages commenters instantly with personalized responses, and funnels them into your DMs — automatically."
         >
-            <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-16">
                 {/* Phone Mockup */}
                 <motion.div
                     initial={{ opacity: 0, y: 40, rotateY: 15 }}
@@ -45,7 +72,7 @@ function DMFunnelSection() {
                     <div className="absolute inset-0 bg-gradient-to-br from-[#00ffff]/20 to-[#8942ff]/10 blur-[80px] rounded-full pointer-events-none" />
 
                     {/* Phone frame */}
-                    <div className="relative w-[320px] bg-black/80 backdrop-blur-xl rounded-[2.5rem] border border-white/10 overflow-hidden shadow-[0_20px_80px_rgba(0,255,255,0.2)]">
+                    <div className="relative w-full max-w-[280px] sm:max-w-[320px] bg-black/80 backdrop-blur-xl rounded-[2.5rem] border border-white/10 overflow-hidden shadow-[0_20px_80px_rgba(0,255,255,0.2)]">
                         {/* Status bar */}
                         <div className="flex items-center justify-between px-6 pt-4 pb-2">
                             <span className="text-[10px] text-white/50 font-medium">9:41</span>
@@ -115,10 +142,10 @@ function DMFunnelSection() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.3, duration: 0.6 }}
-                    className="flex-1 space-y-8"
+                    className="flex-1 space-y-4 sm:space-y-8"
                 >
                     {/* KPI Cards */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-2 sm:gap-4">
                         {[
                             { value: "3x", label: "Lead Conversion", icon: TrendingUp, color: "#00ffff" },
                             { value: "0.3s", label: "Response Time", icon: Zap, color: "#8942ff" },
@@ -132,17 +159,17 @@ function DMFunnelSection() {
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.5 + i * 0.1 }}
                                 whileHover={{ scale: 1.05, y: -4 }}
-                                className="glass-panel rounded-2xl p-5 border border-white/5 cursor-default"
+                                className="glass-panel rounded-lg sm:rounded-2xl p-3 sm:p-5 border border-white/5 cursor-default text-xs sm:text-sm"
                             >
                                 <kpi.icon className="w-5 h-5 mb-3" style={{ color: kpi.color }} />
-                                <p className="font-outfit font-black text-2xl" style={{ color: kpi.color }}>{kpi.value}</p>
-                                <p className="text-xs text-white/50 font-medium mt-1">{kpi.label}</p>
+                                <p className="font-outfit font-black text-xl sm:text-2xl" style={{ color: kpi.color }}>{kpi.value}</p>
+                                <p className="text-[10px] sm:text-xs text-white/50 font-medium mt-1">{kpi.label}</p>
                             </motion.div>
                         ))}
                     </div>
 
                     {/* How it works */}
-                    <div className="glass-panel rounded-2xl p-6 space-y-3">
+                    <div className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
                         <h4 className="font-outfit font-bold text-sm uppercase tracking-wider text-[#00ffff]">How It Works</h4>
                         {["User comments on your post", "AI detects intent & crafts a personalized reply", "Automatically slides into their DMs", "Books a call or sends your offer — hands-free"].map((step, i) => (
                             <motion.div
@@ -153,7 +180,7 @@ function DMFunnelSection() {
                                 transition={{ delay: 0.8 + i * 0.1 }}
                                 className="flex items-center gap-3"
                             >
-                                <span className="w-6 h-6 rounded-full bg-[#00ffff]/10 flex items-center justify-center text-[10px] font-black text-[#00ffff]">{i + 1}</span>
+                                <span className="w-6 h-6 rounded-full bg-[#00ffff]/10 flex items-center justify-center text-[10px] font-black text-[#00ffff] shrink-0">{i + 1}</span>
                                 <span className="text-sm text-white/70 font-medium">{step}</span>
                             </motion.div>
                         ))}

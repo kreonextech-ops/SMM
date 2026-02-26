@@ -7,43 +7,43 @@ import { ArrowLeftRight, ImageIcon, Video, Heart, MessageCircle, Send, Play } fr
 
 export function Transformations() {
     return (
-        <section id="transformations" className="py-24 md:py-32 px-5 md:px-10 max-w-[1400px] mx-auto relative">
+        <section id="transformations" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto relative overflow-x-hidden">
             <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-center mb-20"
+                className="mb-20"
             >
-                <h2 className="font-outfit text-5xl md:text-7xl font-black mb-6">
+                <h2 className="font-outfit text-3xl sm:text-5xl md:text-7xl font-black mb-6 text-center">
                     The Kreonex <span className="text-gradient">Flip</span>
                 </h2>
-                <p className="text-white/60 text-xl font-medium max-w-3xl mx-auto">
+                <p className="text-white/60 text-base sm:text-lg lg:text-xl font-medium max-w-3xl mx-auto text-center">
                     Watch as we transform uninspiring, low-effort content into highly-converting 2026-style assets overnight using the AI Creative Lab.
                 </p>
             </motion.div>
 
             <div className="space-y-40">
                 {/* ═══ Example 1: Visual Upgrade (Before/After Slider) ═══ */}
-                <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-16 lg:gap-24">
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 60, damping: 18 }}
-                        className="flex-1 space-y-6"
+                        className="flex-1 space-y-4 sm:space-y-6"
                     >
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border text-[#00ffff] border-[#00ffff]/30">
                             <ImageIcon className="w-4 h-4" /> Visual Upgrade
                         </span>
 
-                        <h3 className="font-outfit text-4xl lg:text-5xl font-black leading-[1.1]">
+                        <h3 className="font-outfit text-2xl sm:text-4xl lg:text-5xl font-black leading-[1.1]">
                             Amateur Photo to <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff0055] to-[#ff3300]">
                                 Cinematic 8K
                             </span>
                         </h3>
 
-                        <p className="text-white/70 text-lg leading-relaxed font-medium max-w-xl">
+                        <p className="text-white/70 text-sm sm:text-base lg:text-lg leading-relaxed font-medium max-w-xl">
                             No expensive studio shoots or rented gear needed. Send us a raw smartphone photo and our AI generates hyper-realistic, studio-lit macro photography instantly. Your Instagram grid will look like a Fortune 500 brand overnight.
                         </p>
 
@@ -77,20 +77,20 @@ export function Transformations() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 60, damping: 18 }}
-                        className="flex-1 space-y-6"
+                        className="flex-1 space-y-4 sm:space-y-6"
                     >
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border text-[#8942ff] border-[#8942ff]/30">
                             <Video className="w-4 h-4" /> Content Upgrade
                         </span>
 
-                        <h3 className="font-outfit text-4xl lg:text-5xl font-black leading-[1.1]">
+                        <h3 className="font-outfit text-2xl sm:text-4xl lg:text-5xl font-black leading-[1.1]">
                             Boring Update to <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ffff] to-[#8942ff]">
                                 High-Retention Hook
                             </span>
                         </h3>
 
-                        <p className="text-white/70 text-lg leading-relaxed font-medium max-w-xl">
+                        <p className="text-white/70 text-sm sm:text-base lg:text-lg leading-relaxed font-medium max-w-xl">
                             Standard business announcements kill your reach. We transform them into high-engagement Reels and TikToks using AI-Voiceover Storytelling, Minimalist Motion, and aggressive psychology-driven hooks that physically stop the scroll.
                         </p>
 
@@ -103,13 +103,13 @@ export function Transformations() {
 
                     {/* Instagram Post Comparison Visual */}
                     <div className="flex-[1.5] w-full relative">
-                        <div className="flex flex-col md:flex-row gap-8 items-center justify-center">
+                        <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center justify-center">
                             {/* ── Boring Post ── */}
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 whileInView={{ opacity: 1, scale: 0.9 }}
                                 viewport={{ once: true }}
-                                className="glass-panel p-5 rounded-[2rem] w-full max-w-[280px] opacity-60 filter saturate-50 grayscale-[50%]"
+                                className="glass-panel p-3 sm:p-5 rounded-[2rem] w-full max-w-[240px] sm:max-w-[280px] mx-auto opacity-60 filter saturate-50 grayscale-[50%]"
                             >
                                 <div className="text-xs font-bold bg-white/10 inline-block px-3 py-1.5 rounded-full mb-5 text-white/80">
                                     Before: The &quot;Corporate&quot; Post
@@ -141,7 +141,7 @@ export function Transformations() {
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.3 }}
                             >
-                                <ArrowLeftRight className="hidden md:block w-10 h-10 text-white/20" />
+                                <ArrowLeftRight className="hidden sm:block w-8 sm:w-10 h-8 sm:h-10 text-white/20" />
                             </motion.div>
 
                             {/* ── Hook Post ── */}
@@ -150,7 +150,7 @@ export function Transformations() {
                                 whileInView={{ opacity: 1, scale: 1.05 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.5, type: "spring" }}
-                                className="glass-panel p-6 rounded-[2rem] w-full max-w-[340px] relative shadow-[0_0_80px_rgba(0,255,255,0.2)] border-[#00ffff]/40 border-2 overflow-hidden group"
+                                className="glass-panel p-4 sm:p-6 rounded-[2rem] w-full max-w-[280px] sm:max-w-[340px] mx-auto relative shadow-[0_0_80px_rgba(0,255,255,0.2)] border-[#00ffff]/40 border-2 overflow-hidden group"
                             >
                                 <div className="absolute inset-0 bg-gradient-to-tr from-[#050010] via-transparent to-[#00ffff]/10 z-0"></div>
                                 <div className="text-xs font-black bg-gradient-to-r from-[#00ffff] to-[#8942ff] inline-block px-3 py-1.5 rounded-full mb-5 text-black z-10 relative shadow-[0_0_15px_rgba(0,255,255,0.5)]">
@@ -158,11 +158,11 @@ export function Transformations() {
                                 </div>
 
                                 {/* Reel Mockup */}
-                                <div className="w-full h-72 rounded-xl mb-5 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500 border border-white/20 shadow-inner bg-gradient-to-br from-[#1a0533] via-[#0a0a2e] to-[#050010]">
+                                <div className="w-full h-56 sm:h-72 rounded-xl mb-4 sm:mb-5 flex flex-col items-center justify-center p-4 sm:p-6 text-center relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500 border border-white/20 shadow-inner bg-gradient-to-br from-[#1a0533] via-[#0a0a2e] to-[#050010]">
                                     <div className="absolute inset-0 bg-gradient-to-br from-[#8942ff]/20 via-transparent to-[#00ffff]/10"></div>
 
                                     <Play className="w-12 h-12 text-white/80 mb-4 z-10 fill-white/20" />
-                                    <h4 className="font-outfit font-black text-4xl mb-2 text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] z-10 uppercase tracking-tighter">
+                                    <h4 className="font-outfit font-black text-2xl sm:text-4xl mb-2 text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] z-10 uppercase tracking-tighter">
                                         Stop<br />Scrolling.
                                     </h4>
                                     <div className="bg-[#ff0055] text-white text-[10px] font-black uppercase px-2 py-1 mt-2 rotate-[-5deg] shadow-xl z-10">
@@ -170,7 +170,7 @@ export function Transformations() {
                                     </div>
                                 </div>
 
-                                <div className="flex gap-4 mb-4 text-white relative z-10">
+                                <div className="flex gap-3 sm:gap-4 mb-3 sm:mb-4 text-white relative z-10">
                                     <div className="flex items-center gap-1 text-[#ff0055] font-bold">
                                         <Heart className="w-6 h-6 fill-[#ff0055]" /> 12.4k
                                     </div>
@@ -180,7 +180,7 @@ export function Transformations() {
                                     <Send className="w-6 h-6 text-white/80 ml-auto" />
                                 </div>
                                 <div className="space-y-1 relative z-10">
-                                    <p className="text-sm text-white/90 font-medium leading-relaxed">
+                                    <p className="text-xs sm:text-sm text-white/90 font-medium leading-relaxed">
                                         <strong>KreonexBrand</strong> Most of you are doing this wrong in 2026. Here is the secret sauce... 🚀
                                         Drop a &apos;YES&apos; below and my AI agent will DM you the full guide immediately!
                                     </p>
@@ -230,7 +230,8 @@ function BeforeAfterSlider() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full aspect-[4/3] rounded-[2rem] overflow-hidden glass-panel cursor-ew-resize select-none shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+            className="relative w-full md:w-[95%] mx-auto aspect-[4/3] rounded-[2rem] overflow-hidden glass-panel cursor-ew-resize select-none shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+            style={{ maxWidth: '100%' }}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
@@ -267,17 +268,17 @@ function BeforeAfterSlider() {
 
             {/* Slider Handle */}
             <div
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#050010] border-2 border-[#00ffff] flex items-center justify-center z-30 shadow-[0_0_25px_rgba(0,255,255,0.7)] hover:scale-110 transition-transform"
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-[#050010] border-2 border-[#00ffff] flex items-center justify-center z-30 shadow-[0_0_25px_rgba(0,255,255,0.7)] hover:scale-110 transition-transform"
                 style={{ left: `${sliderPos}%` }}
             >
-                <ArrowLeftRight className="w-5 h-5 text-[#00ffff]" />
+                <ArrowLeftRight className="w-4 sm:w-5 h-4 sm:h-5 text-[#00ffff]" />
             </div>
 
             {/* Labels */}
-            <div className="absolute bottom-4 left-4 bg-black/70 backdrop-blur-md rounded-full px-4 py-2 text-xs font-bold text-white/70 z-10 border border-white/10">
+            <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-black/70 backdrop-blur-md rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-bold text-white/70 z-10 border border-white/10">
                 BEFORE
             </div>
-            <div className="absolute bottom-4 right-4 bg-[#00ffff]/15 backdrop-blur-md rounded-full px-4 py-2 text-xs font-bold text-[#00ffff] z-10 border border-[#00ffff]/30 shadow-[0_0_20px_rgba(0,255,255,0.2)]">
+            <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 bg-[#00ffff]/15 backdrop-blur-md rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-bold text-[#00ffff] z-10 border border-[#00ffff]/30 shadow-[0_0_20px_rgba(0,255,255,0.2)]">
                 AFTER
             </div>
         </div>

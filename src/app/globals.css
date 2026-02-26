@@ -29,10 +29,11 @@ body {
 
 /* Glowing Background Orbs — Big bright ones */
 .glow-orb {
-  position: absolute;
+  position: fixed;
   border-radius: 50%;
   filter: blur(140px);
   z-index: -1;
+  pointer-events: none;
 }
 
 .orb-1 {
@@ -99,4 +100,54 @@ body {
   font-weight: 700;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE-FIRST RESPONSIVE FIXES (< 768px)
+   Targeted, surgical overrides — no blanket !important
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+
+  /* Prevent horizontal overflow globally */
+  html,
+  body {
+    overflow-x: hidden !important;
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Scale down glow orbs to prevent invisible horizontal overflow */
+  .glow-orb {
+    transform: scale(0.4);
+  }
+
+  /* Stat badge: smaller on mobile */
+  .stat-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    gap: 0.3rem;
+  }
+
+  /* Navbar: tighter padding */
+  nav {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  /* Footer: tighter padding */
+  footer .max-w-\[1400px\] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Tablet adjustments (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .glow-orb {
+    transform: scale(0.6);
+  }
 }

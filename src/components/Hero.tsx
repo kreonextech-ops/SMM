@@ -52,7 +52,7 @@ function FloatingParticle({ color, size, delay, x, y }: { color: string; size: n
 
 export function Hero() {
     return (
-        <section className="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-between px-8 lg:px-20 py-20 gap-12 max-w-7xl mx-auto">
+        <section className="relative min-h-[90vh] flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 lg:px-20 py-12 sm:py-16 lg:py-20 gap-6 sm:gap-8 lg:gap-12 max-w-7xl mx-auto overflow-x-hidden">
 
             {/* Floating particles behind everything */}
             <FloatingParticle color="#00ffff" size={6} delay={0} x="10%" y="20%" />
@@ -84,7 +84,7 @@ export function Hero() {
                     <span className="relative z-10">AGENTIC AI POWERED</span>
                 </motion.div>
 
-                <h1 className="font-outfit text-5xl lg:text-7xl font-bold leading-tight mb-6">
+                <h1 className="font-outfit text-3xl sm:text-4xl lg:text-7xl font-bold leading-tight mb-6 md:max-w-2xl" style={{ lineHeight: '1.1' }}>
                     <motion.span
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -115,7 +115,7 @@ export function Hero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1, duration: 0.6 }}
-                    className="text-lg lg:text-xl text-white/70 mb-10 max-w-lg"
+                    className="text-sm sm:text-base lg:text-xl text-white/70 mb-8 sm:mb-10 max-w-lg"
                 >
                     Premium Quality + Massive Time Savings at a fraction of traditional agency costs. Welcome to the 2026 standard.
                 </motion.p>
@@ -124,9 +124,9 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.2, type: "spring" }}
-                    className="flex items-center gap-6"
+                    className="flex items-center gap-3 sm:gap-6"
                 >
-                    <a href="#cta" className="group flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-lg bg-gradient-to-r from-[#00ffff]/10 to-[#8942ff]/10 border border-[#00ffff]/30 hover:border-[#00ffff] hover:shadow-[0_0_30px_rgba(0,255,255,0.3)] transition-all duration-300">
+                    <a href="#cta" className="group flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-4 rounded-full font-semibold text-sm sm:text-lg bg-gradient-to-r from-[#00ffff]/10 to-[#8942ff]/10 border border-[#00ffff]/30 hover:border-[#00ffff] hover:shadow-[0_0_30px_rgba(0,255,255,0.3)] transition-all duration-300">
                         Start Your Engine
                         <motion.span
                             animate={{ x: [0, 5, 0] }}
@@ -143,7 +143,7 @@ export function Hero() {
                 initial={{ opacity: 0, scale: 0.85, rotateY: 15 }}
                 animate={{ opacity: 1, scale: 1, rotateY: -5, rotateX: 5 }}
                 transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
-                className="flex-1 w-full max-w-lg perspective-1000 z-10 flex justify-center lg:justify-end"
+                className="flex-1 w-full max-w-[320px] sm:max-w-lg perspective-1000 z-10 flex justify-center lg:justify-end"
             >
                 <motion.div
                     whileHover={{ rotateY: 0, rotateX: 0, scale: 1.02 }}
@@ -202,7 +202,7 @@ export function Hero() {
                             </svg>
 
                             {/* Chart bars that grow up */}
-                            <div className="flex gap-3 items-end h-full px-4 pt-8 z-10">
+                            <div className="flex gap-2 sm:gap-3 items-end h-full px-3 sm:px-4 pt-8 z-10">
                                 {[
                                     { h: "35%", color: "#00ffff", delay: 0.6, finalH: "35%" },
                                     { h: "55%", color: "#ff007f", delay: 0.8, finalH: "55%" },
@@ -216,7 +216,7 @@ export function Hero() {
                                         initial={{ height: "4%", opacity: 0.3 }}
                                         animate={{ height: bar.finalH, opacity: 1 }}
                                         transition={{ duration: 1.2, delay: bar.delay, ease: [0.22, 1, 0.36, 1] }}
-                                        className="w-5 rounded-t-md relative group/bar"
+                                        className="w-4 sm:w-5 rounded-t-md relative group/bar"
                                         style={{ backgroundColor: bar.color }}
                                     >
                                         {/* Glow top */}
@@ -227,23 +227,23 @@ export function Hero() {
                         </div>
 
                         {/* Bottom KPI cards */}
-                        <div className="flex gap-3 pb-4">
+                        <div className="flex gap-2 sm:gap-3 pb-4">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 1.8, type: "spring" }}
                                 whileHover={{ scale: 1.05, borderColor: "#ff007f" }}
-                                className="flex-1 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 cursor-default transition-colors"
+                                className="flex-1 bg-black/60 backdrop-blur-md p-2 sm:p-3 rounded-xl border border-white/10 flex items-center gap-2 sm:gap-3 cursor-default transition-colors"
                             >
                                 <motion.div
                                     animate={{ rotate: [0, 10, -10, 0] }}
                                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                                 >
-                                    <BarChart3 className="text-[#ff007f] w-7 h-7" />
+                                    <BarChart3 className="text-[#ff007f] w-5 h-5 sm:w-7 sm:h-7 shrink-0" />
                                 </motion.div>
-                                <div>
-                                    <h4 className="font-bold text-xs">Viral Reach</h4>
-                                    <p className="text-[#ff007f] text-sm font-black">+<AnimatedCounter target={480} suffix="%" /></p>
+                                <div className="min-w-0">
+                                    <h4 className="font-bold text-[10px] sm:text-xs">Viral Reach</h4>
+                                    <p className="text-[#ff007f] text-xs sm:text-sm font-black">+<AnimatedCounter target={480} suffix="%" /></p>
                                 </div>
                             </motion.div>
                             <motion.div
@@ -251,17 +251,17 @@ export function Hero() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 2, type: "spring" }}
                                 whileHover={{ scale: 1.05, borderColor: "#00ffff" }}
-                                className="flex-1 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center gap-3 cursor-default transition-colors"
+                                className="flex-1 bg-black/60 backdrop-blur-md p-2 sm:p-3 rounded-xl border border-white/10 flex items-center gap-2 sm:gap-3 cursor-default transition-colors"
                             >
                                 <motion.div
                                     animate={{ y: [0, -3, 0] }}
                                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                                 >
-                                    <Bot className="text-[#00ffff] w-7 h-7" />
+                                    <Bot className="text-[#00ffff] w-5 h-5 sm:w-7 sm:h-7 shrink-0" />
                                 </motion.div>
-                                <div>
-                                    <h4 className="font-bold text-xs">DM Funnel</h4>
-                                    <p className="text-[#00ffff] text-sm font-black">Active 24/7</p>
+                                <div className="min-w-0">
+                                    <h4 className="font-bold text-[10px] sm:text-xs">DM Funnel</h4>
+                                    <p className="text-[#00ffff] text-xs sm:text-sm font-black">Active 24/7</p>
                                 </div>
                             </motion.div>
                         </div>
